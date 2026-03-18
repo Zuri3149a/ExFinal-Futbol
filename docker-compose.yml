@@ -1,0 +1,44 @@
+services:
+  # Base de Datos (PostgreSQL)
+# Base de Datos (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: futbol_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin_futbol
+      POSTGRES_PASSWORD: super_password_123
+      POSTGRES_DB: futbol_db_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # ESTA ES LA LÍNEA QUE DEBES AGREGAR:
+      - ./DbScripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Backend (C# .NET)
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: futbol_api
+    depends_on:
+      - db
+    ports:
+      - "5000:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=db;Database=futbol_db_dev;Username=admin_futbol;Password=super_password_123
+
+  # Frontend (React + Vite)
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: futbol_web
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
