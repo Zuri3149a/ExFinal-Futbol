@@ -1,0 +1,20 @@
+# --- .NET / C# ---
+bin/
+obj/
+appsettings.Development.json
+.vs/
+.vscode/
+
+# --- React / Frontend ---
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env.local
+Frontend/.env.development.local
+
+# --- Docker & DB ---
+db_data/
+.env
+
+# --- OS ---
+.DS_Store
+Thumbs.db
