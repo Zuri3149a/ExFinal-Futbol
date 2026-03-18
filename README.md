@@ -36,7 +36,7 @@ Asegúrate de tener instalado:
 
 ### 2. Clonar el Repositorio
 
-git clone https://github.com/tu-usuario/Examen-Final.git  
+git clone https://github.com/Zuri3149a/ExFinal-Futbol.git 
 cd Examen-Final  
 
 ### 3. Levantar la Infraestructura
